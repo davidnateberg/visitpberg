@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Family Visit Scheduler</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+  <!-- Gate — shown until a valid access code is entered -->
+  <div id="gate" class="gate">
+    <form class="gate-card" id="gate-form">
+      <h1>Family Visit Scheduler</h1>
+      <p>Please enter the access code that was shared with you.</p>
+      <input id="code-input" type="password" inputmode="text" autocomplete="off"
+             placeholder="Access code" aria-label="Access code" autofocus />
+      <div class="gate-error" id="gate-error" role="alert"></div>
+      <button class="btn block" id="gate-submit" type="submit" style="margin-top:1rem;">Enter</button>
+    </form>
+  </div>
+
+  <!-- App — revealed after unlock -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <a class="brand" href="index.html">Visit Scheduler <small>Family &amp; friends</small></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Schedule</a>
+        <a href="info.html">Hospital Info</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="page-intro">
+        <h1>Choose a visiting time</h1>
+        <p>Pick an open hour and add your name. Each slot fits up to two visitors.
+           You can remove a time you added yourself (the <strong>×</strong> only appears
+           on your own). Times are shown in <span id="tz-label">EST</span>. Thank you for
+           helping us spread visits out through the day.</p>
+      </div>
+
+      <div id="admin-bar" class="admin-bar hidden">
+        <span>🔧 <strong>Admin mode</strong> — you can remove any booking.</span>
+        <button id="admin-clear" type="button" class="btn danger">Clear all bookings</button>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="loading" class="loading">Loading the schedule&hellip;</div>
+
+      <p class="footer-note">
+        Someone else using this device?
+        <button id="signout" type="button">Forget the code here</button>
+      </p>
+    </main>
+  </div>
+
+  <!-- Booking modal -->
+  <div id="modal" class="modal-backdrop hidden">
+    <form class="modal" id="modal-form">
+      <h3 id="modal-title">Add your name</h3>
+      <div class="sub" id="modal-sub"></div>
+      <div class="field">
+        <label for="name-input">Your name</label>
+        <input id="name-input" type="text" autocomplete="name" placeholder="e.g. Aunt Carol" />
+      </div>
+      <div class="field">
+        <label for="note-input">Note <span style="font-weight:400">(optional)</span></label>
+        <input id="note-input" type="text" placeholder="e.g. bringing flowers" />
+      </div>
+      <div class="modal-error" id="modal-error" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn" id="modal-confirm">Confirm</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
